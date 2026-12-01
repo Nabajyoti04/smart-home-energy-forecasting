@@ -1,0 +1,72 @@
+            model    MAE    RMSE     R2  skill_vs_persistence  hour_MAE  hour_R2  coverage_80
+      Persistence 38.900  91.859 -0.035                 0.000   204.926   -0.056          NaN
+   Seasonal naive 51.970 108.793 -0.452                -0.336   268.267   -0.315          NaN
+    Daily profile 45.914  84.347  0.127                -0.180   235.259    0.214          NaN
+            Ridge 32.190  75.598  0.299                 0.172   159.362    0.446          NaN
+    Random forest 32.176  72.547  0.354                 0.173   151.372    0.522          NaN
+Gradient boosting 29.321  76.826  0.276                 0.246   147.031    0.409        0.786
+             LSTM 32.621  77.879  0.256                 0.161   163.391    0.396        0.929
+      Transformer 33.471  78.052  0.253                 0.140   169.669    0.384        0.882
+            model  alert_threshold_wh  events  alerts  precision  recall    f1
+      Persistence            1140.000     241     266      0.470   0.519 0.493
+   Seasonal naive             819.648     241     477      0.184   0.365 0.245
+    Daily profile             832.500     241     367      0.256   0.390 0.309
+            Ridge             831.850     241     324      0.435   0.585 0.499
+    Random forest             804.016     241     442      0.394   0.722 0.510
+Gradient boosting             812.338     241     207      0.594   0.510 0.549
+             LSTM             703.119     241     399      0.383   0.635 0.478
+      Transformer             765.685     241     306      0.448   0.568 0.501
+          model_a       model_b  mean_diff  dm_stat  p_value
+Gradient boosting          LSTM    -3.2996  -9.6083   0.0000
+Gradient boosting   Transformer    -4.1499 -11.2089   0.0000
+             LSTM   Transformer    -0.8503  -3.3533   0.0008
+Gradient boosting Random forest    -2.8548  -6.3069   0.0000
+             LSTM   Persistence    -6.2792  -6.0155   0.0000
+Gradient boosting   Persistence    -9.5787  -8.5016   0.0000
+                          group  n_inputs  mae_increase_wh        kind
+                 Energy history        18           16.586       other
+             Time of day / week         5            2.776       other
+        Laundry room (T3, RH_3)         4            0.207 ZigBee room
+       Teenager room (T8, RH_8)         4            0.116 ZigBee room
+                Weather station         8            0.079       other
+            Bathroom (T5, RH_5)         4            0.049 ZigBee room
+                   Lights meter         2            0.029       other
+        Parents room (T9, RH_9)         4            0.028 ZigBee room
+Outside (north side) (T6, RH_6)         4            0.027       other
+             Kitchen (T1, RH_1)         4            0.021 ZigBee room
+              Office (T4, RH_4)         4            0.010 ZigBee room
+        Ironing room (T7, RH_7)         4            0.010 ZigBee room
+         Living room (T2, RH_2)         4           -0.016 ZigBee room
+/usr/local/lib/python3.13/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/torch/jit/_serialization.py:89: FutureWarning: `torch.jit.save` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+{
+  "LSTM": {
+    "parameters": 67986,
+    "torchscript_kb": 284.841796875,
+    "ms_per_forecast_1_model": 0.8548060000066471,
+    "ms_per_forecast_ensemble": 4.274030000033235
+  },
+  "Transformer": {
+    "parameters": 101330,
+    "torchscript_kb": 443.4580078125,
+    "ms_per_forecast_1_model": 0.47929549999992105,
+    "ms_per_forecast_ensemble": 2.3964774999996052
+  },
+  "Gradient boosting": {
+    "models": 18,
+    "joblib_kb": 4391.3203125,
+    "ms_per_forecast_all_quantiles": 19.325738500000966
+  }
+}
+   fig08_cv_curves.png
+   fig09_mae_by_horizon.png
+   fig10_forecast_examples.png
+   fig11_sensor_ablation.png
+   fig12_room_importance.png
+   fig13_peak_alerts.png
+   fig14_interval_coverage.png
+-> results/summary.json

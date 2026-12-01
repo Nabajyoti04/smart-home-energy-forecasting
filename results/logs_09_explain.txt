@@ -1,0 +1,75 @@
+    channel                location status                                                                                    details
+         T1                 Kitchen     OK                                                                                           
+         T2             Living room     OK                                                                                           
+         T3            Laundry room     OK                                                                                           
+         T4                  Office     OK                                                                                           
+         T5                Bathroom     OK                     flat for up to 10 h in a closed room, normal in a well-insulated house
+         T6    Outside (north side)     OK                                                                                           
+         T7            Ironing room     OK                     flat for up to 13 h in a closed room, normal in a well-insulated house
+         T8           Teenager room     OK                                                                                           
+         T9            Parents room     OK                     flat for up to 13 h in a closed room, normal in a well-insulated house
+       RH_1                 Kitchen     OK                                                                                           
+       RH_2             Living room     OK                                                                                           
+       RH_3            Laundry room     OK                                                                                           
+       RH_4                  Office     OK                                                                                           
+       RH_5                Bathroom     OK                            jumps of up to 43 points in 10 minutes are showers, not a fault
+       RH_6    Outside (north side)  Fault reads below 10 % in 2,428 readings on 46 days (mostly 09:00–20:00; 17 % of April and 44...
+       RH_7            Ironing room     OK                                                                                           
+       RH_8           Teenager room     OK                                                                                           
+       RH_9            Parents room     OK                                                                                           
+      T_out         Weather station     OK                                                                                           
+     RH_out         Weather station     OK                                                                                           
+Press_mm_hg         Weather station     OK                                                                                           
+  Windspeed         Weather station     OK                                                                                           
+ Visibility         Weather station     OK 40 km is the station's usual top reading (37 % of readings), so it stays flat for up to...
+  Tdewpoint         Weather station     OK                                                                                           
+ Appliances Appliance meter (M-Bus)     OK 10 Wh steps, never zero, maximum 1,080 Wh in 10 minutes (6.5 kW, within a normal house ...
+     lights  Lighting meter (M-Bus)     OK zero for up to 59 h on 27 Jan–29 Jan and 01 Apr–03 Apr with appliance energy at its bas...
+
+Peak hours: 1910 of 19586 moments
+         room             signal channel  share_of_peak_hours  share_expected_same_times  lift  hours_with_signal  extra_wh_in_hour
+ Laundry room      humidity rise    RH_3               0.2157                     0.0036 60.74               76.0            1265.0
+ Laundry room   temperature rise      T3               0.2654                     0.0084 31.55              107.3            1050.0
+      Kitchen   temperature rise      T1               0.1115                     0.0219  5.08               77.7             502.0
+      Kitchen      humidity rise    RH_1               0.1215                     0.0244  4.98               86.3             536.0
+  Living room      humidity rise    RH_2               0.0948                     0.0232  4.09               76.8             424.0
+       Office   temperature rise      T4               0.0801                     0.0281  2.85               94.5             312.0
+       Office      humidity rise    RH_4               0.0503                     0.0238  2.11               54.5             218.0
+  Living room   temperature rise      T2               0.0838                     0.0449  1.87              124.5             197.0
+ Parents room      humidity rise    RH_9               0.0387                     0.0223  1.73               70.0             108.0
+  Whole house lights above usual  lights               0.0916                     0.0545  1.68              170.0             161.0
+ Ironing room   temperature rise      T7               0.0429                     0.0269  1.59               58.8             112.0
+Teenager room   temperature rise      T8               0.0529                     0.0372  1.42               87.5             123.0
+     Bathroom   temperature rise      T5               0.0476                     0.0435  1.10               99.0              39.0
+     Bathroom      humidity rise    RH_5               0.0471                     0.0435  1.08               97.5              61.0
+ Parents room   temperature rise      T9               0.0058                     0.0064  0.90               19.8             -19.0
+ Ironing room      humidity rise    RH_7               0.0220                     0.0253  0.87               55.8               8.0
+Teenager room      humidity rise    RH_8               0.0272                     0.0411  0.66               90.3              -2.0
+Sensor fault near a peak hour: {'share_of_peak_hours_with_fault': 0.282, 'expected_same_times': 0.284}
+
+Shapley values for 2,984 test moments, background 48, base 421 Wh (1 s)
+{
+ "event_threshold_wh": 1250.0,
+ "gbm_alert_threshold_wh": 812.3377025267988,
+ "base_forecast_wh": 421.4354864314487,
+ "background": 48,
+ "n_test_moments": 2984,
+ "n_gbm_alert_moments": 207,
+ "mean_contribution_at_alerts_wh": {
+  "Recent energy use": 545.0464184318521,
+  "Time of day and week": 84.51378164968811,
+  "Lights": 0.982752899622839,
+  "Weather": 0.7756120590549919,
+  "Room sensors (ZigBee)": 18.95846648776545
+ },
+ "max_abs_room_sensor_group_at_alerts_wh": 120.72215972590826,
+ "max_abs_single_room_effect_at_alerts_wh": 166.06478554016576,
+ "share_alerts_history_largest": 1.0,
+ "peak_hours_all_data": 1910,
+ "share_peaks_with_any_room_active": 0.6382198952879581,
+ "share_ordinary_same_times_any_room_active": 0.28463595070465386,
+ "fault_vs_peak": {
+  "share_of_peak_hours_with_fault": 0.28167539267015707,
+  "expected_same_times": 0.28411893050515247
+ }
+}

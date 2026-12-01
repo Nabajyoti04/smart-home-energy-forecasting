@@ -1,0 +1,46 @@
+{
+  "Daily profile": {
+    "setting": "-",
+    "epoch": 0,
+    "cv_mae": 50.226
+  },
+  "Gradient boosting": {
+    "setting": "iter=150",
+    "epoch": 0,
+    "cv_mae": 32.24,
+    "max_iter": 150
+  },
+  "LSTM": {
+    "setting": "window=144",
+    "epoch": 11,
+    "cv_mae": 34.65,
+    "window": 144
+  },
+  "Persistence": {
+    "setting": "-",
+    "epoch": 0,
+    "cv_mae": 42.885
+  },
+  "Random forest": {
+    "setting": "default",
+    "epoch": 0,
+    "cv_mae": 34.346
+  },
+  "Ridge": {
+    "setting": "alpha=1000",
+    "epoch": 0,
+    "cv_mae": 34.105,
+    "alpha": 1000.0
+  },
+  "Seasonal naive": {
+    "setting": "-",
+    "epoch": 0,
+    "cv_mae": 58.573
+  },
+  "Transformer": {
+    "setting": "window=72",
+    "epoch": 9,
+    "cv_mae": 34.752,
+    "window": 72
+  }
+}

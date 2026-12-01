@@ -1,0 +1,451 @@
+{
+  "test_period": [
+    "2016-05-07 00:00:00",
+    "2016-05-27 18:00:00"
+  ],
+  "test_origins": 2984,
+  "metrics": {
+    "Persistence": {
+      "MAE": 38.8997,
+      "RMSE": 91.8593,
+      "R2": -0.0353,
+      "MAPE": 31.0797,
+      "skill_vs_persistence": 0.0,
+      "hour_MAE": 204.9263,
+      "hour_RMSE": 441.0547,
+      "hour_R2": -0.0562,
+      "hour_MAPE": 26.2445,
+      "coverage_80": NaN,
+      "width_Wh": NaN,
+      "pinball": NaN
+    },
+    "Seasonal naive": {
+      "MAE": 51.97,
+      "RMSE": 108.7933,
+      "R2": -0.4521,
+      "MAPE": 48.4817,
+      "skill_vs_persistence": -0.336,
+      "hour_MAE": 268.2674,
+      "hour_RMSE": 492.0865,
+      "hour_R2": -0.3147,
+      "hour_MAPE": 41.0297,
+      "coverage_80": NaN,
+      "width_Wh": NaN,
+      "pinball": NaN
+    },
+    "Daily profile": {
+      "MAE": 45.9135,
+      "RMSE": 84.3468,
+      "R2": 0.1272,
+      "MAPE": 45.7092,
+      "skill_vs_persistence": -0.1803,
+      "hour_MAE": 235.2593,
+      "hour_RMSE": 380.4225,
+      "hour_R2": 0.2143,
+      "hour_MAPE": 39.959,
+      "coverage_80": NaN,
+      "width_Wh": NaN,
+      "pinball": NaN
+    },
+    "Ridge": {
+      "MAE": 32.1901,
+      "RMSE": 75.5977,
+      "R2": 0.2988,
+      "MAPE": 26.0164,
+      "skill_vs_persistence": 0.1725,
+      "hour_MAE": 159.362,
+      "hour_RMSE": 319.313,
+      "hour_R2": 0.4464,
+      "hour_MAPE": 21.2131,
+      "coverage_80": NaN,
+      "width_Wh": NaN,
+      "pinball": NaN
+    },
+    "Random forest": {
+      "MAE": 32.1757,
+      "RMSE": 72.5472,
+      "R2": 0.3543,
+      "MAPE": 27.3327,
+      "skill_vs_persistence": 0.1729,
+      "hour_MAE": 151.3722,
+      "hour_RMSE": 296.6177,
+      "hour_R2": 0.5223,
+      "hour_MAPE": 21.085,
+      "coverage_80": NaN,
+      "width_Wh": NaN,
+      "pinball": NaN
+    },
+    "Gradient boosting": {
+      "MAE": 29.321,
+      "RMSE": 76.8262,
+      "R2": 0.2759,
+      "MAPE": 20.3412,
+      "skill_vs_persistence": 0.2462,
+      "hour_MAE": 147.0307,
+      "hour_RMSE": 329.9532,
+      "hour_R2": 0.4089,
+      "hour_MAPE": 16.6332,
+      "coverage_80": 0.7864,
+      "width_Wh": 84.2735,
+      "pinball": 10.7445
+    },
+    "LSTM": {
+      "MAE": 32.6205,
+      "RMSE": 77.8785,
+      "R2": 0.2559,
+      "MAPE": 25.1651,
+      "skill_vs_persistence": 0.1614,
+      "hour_MAE": 163.3911,
+      "hour_RMSE": 333.5313,
+      "hour_R2": 0.396,
+      "hour_MAPE": 20.8306,
+      "coverage_80": 0.9293,
+      "width_Wh": 134.4199,
+      "pinball": 12.6624
+    },
+    "Transformer": {
+      "MAE": 33.4708,
+      "RMSE": 78.0521,
+      "R2": 0.2526,
+      "MAPE": 27.1983,
+      "skill_vs_persistence": 0.1396,
+      "hour_MAE": 169.6694,
+      "hour_RMSE": 336.7706,
+      "hour_R2": 0.3842,
+      "hour_MAPE": 22.9715,
+      "coverage_80": 0.8819,
+      "width_Wh": 110.9664,
+      "pinball": 12.4152
+    }
+  },
+  "seed_mae": {
+    "LSTM": [
+      33.828,
+      32.685,
+      32.232,
+      33.094,
+      32.913
+    ],
+    "Transformer": [
+      34.195,
+      33.066,
+      35.673,
+      32.757,
+      35.251
+    ]
+  },
+  "alerts": {
+    "Persistence": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 1140.0,
+      "events": 241,
+      "alerts": 266,
+      "tp": 125,
+      "fp": 141,
+      "fn": 116,
+      "precision": 0.4699,
+      "recall": 0.5187,
+      "f1": 0.4931
+    },
+    "Seasonal naive": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 819.6482,
+      "events": 241,
+      "alerts": 477,
+      "tp": 88,
+      "fp": 389,
+      "fn": 153,
+      "precision": 0.1845,
+      "recall": 0.3651,
+      "f1": 0.2451
+    },
+    "Daily profile": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 832.5,
+      "events": 241,
+      "alerts": 367,
+      "tp": 94,
+      "fp": 273,
+      "fn": 147,
+      "precision": 0.2561,
+      "recall": 0.39,
+      "f1": 0.3092
+    },
+    "Ridge": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 831.85,
+      "events": 241,
+      "alerts": 324,
+      "tp": 141,
+      "fp": 183,
+      "fn": 100,
+      "precision": 0.4352,
+      "recall": 0.5851,
+      "f1": 0.4991
+    },
+    "Random forest": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 804.0162,
+      "events": 241,
+      "alerts": 442,
+      "tp": 174,
+      "fp": 268,
+      "fn": 67,
+      "precision": 0.3937,
+      "recall": 0.722,
+      "f1": 0.5095
+    },
+    "Gradient boosting": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 812.3377,
+      "events": 241,
+      "alerts": 207,
+      "tp": 123,
+      "fp": 84,
+      "fn": 118,
+      "precision": 0.5942,
+      "recall": 0.5104,
+      "f1": 0.5491
+    },
+    "LSTM": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 703.1191,
+      "events": 241,
+      "alerts": 399,
+      "tp": 153,
+      "fp": 246,
+      "fn": 88,
+      "precision": 0.3835,
+      "recall": 0.6349,
+      "f1": 0.4781
+    },
+    "Transformer": {
+      "event_threshold_wh": 1250.0,
+      "alert_threshold_wh": 765.685,
+      "events": 241,
+      "alerts": 306,
+      "tp": 137,
+      "fp": 169,
+      "fn": 104,
+      "precision": 0.4477,
+      "recall": 0.5685,
+      "f1": 0.5009
+    }
+  },
+  "dm_tests": [
+    {
+      "model_a": "Gradient boosting",
+      "model_b": "LSTM",
+      "mean_diff": -3.29957,
+      "dm_stat": -9.6083,
+      "p_value": 0.0
+    },
+    {
+      "model_a": "Gradient boosting",
+      "model_b": "Transformer",
+      "mean_diff": -4.14986,
+      "dm_stat": -11.20891,
+      "p_value": 0.0
+    },
+    {
+      "model_a": "LSTM",
+      "model_b": "Transformer",
+      "mean_diff": -0.85029,
+      "dm_stat": -3.35333,
+      "p_value": 0.0008
+    },
+    {
+      "model_a": "Gradient boosting",
+      "model_b": "Random forest",
+      "mean_diff": -2.85478,
+      "dm_stat": -6.30688,
+      "p_value": 0.0
+    },
+    {
+      "model_a": "LSTM",
+      "model_b": "Persistence",
+      "mean_diff": -6.27916,
+      "dm_stat": -6.01555,
+      "p_value": 0.0
+    },
+    {
+      "model_a": "Gradient boosting",
+      "model_b": "Persistence",
+      "mean_diff": -9.57873,
+      "dm_stat": -8.50164,
+      "p_value": 0.0
+    }
+  ],
+  "ablation": {
+    "+ ZigBee sensors (all)": {
+      "cv fold 1": 32.452,
+      "cv fold 2": 34.721,
+      "cv fold 3": 29.626,
+      "test": 29.327
+    },
+    "+ lights": {
+      "cv fold 1": 32.523,
+      "cv fold 2": 34.672,
+      "cv fold 3": 29.318,
+      "test": 29.254
+    },
+    "+ weather": {
+      "cv fold 1": 32.773,
+      "cv fold 2": 34.808,
+      "cv fold 3": 29.581,
+      "test": 29.236
+    },
+    "History + time": {
+      "cv fold 1": 32.572,
+      "cv fold 2": 34.69,
+      "cv fold 3": 29.383,
+      "test": 29.325
+    }
+  },
+  "room_importance": [
+    {
+      "group": "Energy history",
+      "n_inputs": 18,
+      "mae_increase_wh": 16.5864,
+      "kind": "other"
+    },
+    {
+      "group": "Time of day / week",
+      "n_inputs": 5,
+      "mae_increase_wh": 2.7761,
+      "kind": "other"
+    },
+    {
+      "group": "Laundry room (T3, RH_3)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.2071,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Teenager room (T8, RH_8)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.1162,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Weather station",
+      "n_inputs": 8,
+      "mae_increase_wh": 0.0785,
+      "kind": "other"
+    },
+    {
+      "group": "Bathroom (T5, RH_5)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.0491,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Lights meter",
+      "n_inputs": 2,
+      "mae_increase_wh": 0.0293,
+      "kind": "other"
+    },
+    {
+      "group": "Parents room (T9, RH_9)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.0281,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Outside (north side) (T6, RH_6)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.0272,
+      "kind": "other"
+    },
+    {
+      "group": "Kitchen (T1, RH_1)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.0213,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Office (T4, RH_4)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.0104,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Ironing room (T7, RH_7)",
+      "n_inputs": 4,
+      "mae_increase_wh": 0.01,
+      "kind": "ZigBee room"
+    },
+    {
+      "group": "Living room (T2, RH_2)",
+      "n_inputs": 4,
+      "mae_increase_wh": -0.0164,
+      "kind": "ZigBee room"
+    }
+  ],
+  "gbm_test_mae_unshuffled": 29.3268833233997,
+  "edge": {
+    "LSTM": {
+      "parameters": 67986,
+      "torchscript_kb": 284.841796875,
+      "ms_per_forecast_1_model": 0.8548060000066471,
+      "ms_per_forecast_ensemble": 4.274030000033235
+    },
+    "Transformer": {
+      "parameters": 101330,
+      "torchscript_kb": 443.4580078125,
+      "ms_per_forecast_1_model": 0.47929549999992105,
+      "ms_per_forecast_ensemble": 2.3964774999996052
+    },
+    "Gradient boosting": {
+      "models": 18,
+      "joblib_kb": 4391.3203125,
+      "ms_per_forecast_all_quantiles": 19.325738500000966
+    }
+  },
+  "selected": {
+    "Daily profile": {
+      "setting": "-",
+      "epoch": 0,
+      "cv_mae": 50.226
+    },
+    "Gradient boosting": {
+      "setting": "iter=150",
+      "epoch": 0,
+      "cv_mae": 32.24,
+      "max_iter": 150
+    },
+    "LSTM": {
+      "setting": "window=144",
+      "epoch": 11,
+      "cv_mae": 34.65,
+      "window": 144
+    },
+    "Persistence": {
+      "setting": "-",
+      "epoch": 0,
+      "cv_mae": 42.885
+    },
+    "Random forest": {
+      "setting": "default",
+      "epoch": 0,
+      "cv_mae": 34.346
+    },
+    "Ridge": {
+      "setting": "alpha=1000",
+      "epoch": 0,
+      "cv_mae": 34.105,
+      "alpha": 1000.0
+    },
+    "Seasonal naive": {
+      "setting": "-",
+      "epoch": 0,
+      "cv_mae": 58.573
+    },
+    "Transformer": {
+      "setting": "window=72",
+      "epoch": 9,
+      "cv_mae": 34.752,
+      "window": 72
+    }
+  }
+}

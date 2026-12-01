@@ -1,0 +1,386 @@
+<title>Smart Home Energy Monitor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Smart-Home Energy Forecasting with an IoT Sensor Network: live replay, 3D digital twin and model results.">
+<!--@CSS@-->
+<!--@BODY@-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#overview" aria-label="Smart Home Energy Monitor: overview">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+        <defs><linearGradient id="bmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--m-lstm)"/></linearGradient></defs>
+        <rect x="1" y="1" width="32" height="32" rx="9" fill="url(#bmGrad)"/>
+        <path d="M8 16.6 17 9.2l9 7.4v8.2a1.2 1.2 0 0 1-1.2 1.2H9.2A1.2 1.2 0 0 1 8 24.8z" style="fill:none;stroke:var(--accent-ink);stroke-width:2;stroke-linejoin:round"/>
+        <path d="M10.6 20.4h3.1l1.7-3.6 2.5 6.2 1.8-2.6h3.6" style="fill:none;stroke:var(--accent-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+      </svg>
+      <span class="brand-name"><b>Smart Home Energy Monitor</b><span>IoT sensors · next-hour forecasts</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview" data-view="overview">Overview</a>
+      <a href="#monitor" data-view="monitor">Live monitor</a>
+      <a href="#twin" data-view="twin">3D house</a>
+      <a href="#models" data-view="models">Models</a>
+      <a href="#sensors" data-view="sensors">Sensors</a>
+      <a href="#how" data-view="how">How it works</a>
+      <a href="#about" data-view="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="btnTour" type="button" title="Guided tour" aria-label="Start the guided tour"></button>
+      <button class="icon-btn opt" id="btnKeys" type="button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"></button>
+      <button class="icon-btn" id="btnTheme" type="button" title="Light or dark theme" aria-label="Switch between light and dark theme"></button>
+      <button class="icon-btn opt" id="btnFull" type="button" title="Full screen (presenting)" aria-label="Full screen"></button>
+      <button class="icon-btn" id="btnSettings" type="button" title="Settings" aria-label="Settings"></button>
+    </div>
+  </div>
+</header>
+
+<section class="transport" id="transport" aria-label="Replay controls">
+  <div class="wrap">
+    <button class="play" id="play" type="button" aria-label="Play the replay"></button>
+    <div class="clock" aria-live="off"><span id="clockDay">Replay</span><b id="clockTime">--:--</b></div>
+    <div class="scrub" id="scrubWrap">
+      <svg id="wave" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input type="range" id="scrub" min="0" max="1" value="0" step="1" aria-label="Replay position in the test weeks">
+    </div>
+    <div class="ctl-group"><span>Speed</span><div class="seg" id="speeds" role="group" aria-label="Replay speed"></div></div>
+    <div class="ctl-group"><span>Model</span><div class="seg" id="modelSeg" role="group" aria-label="Forecasting model"></div></div>
+    <button class="btn" id="nextPeak" type="button" title="Jump to half an hour before the next peak hour (N)"></button>
+  </div>
+</section>
+
+<main id="main">
+  <!-- ============================================================ OVERVIEW -->
+  <section class="view" id="view-overview" data-view="overview" aria-labelledby="h-overview">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker"><span class="live-dot"></span>IoT · deep learning · edge forecasting</div>
+          <h1 id="h-overview">Know your home's <em>next hour</em> of energy.</h1>
+          <p class="lede">Nine ZigBee sensor nodes, two energy meters and a weather feed report to a small home gateway. Every 10 minutes a trained model forecasts the appliance energy of the coming hour, gives an 80 % range, and warns before a peak hour.</p>
+          <div class="ctas">
+            <a class="btn primary big" href="#monitor" data-icon="gauge">Open the live monitor</a>
+            <a class="btn big" href="#twin" data-icon="cube">Explore the 3D house</a>
+          </div>
+          <div class="facts" id="heroFacts"></div>
+        </div>
+        <div class="stage-box" id="heroBox">
+          <div class="hud hud-1" style="z-index:2"><span>Right now</span><b id="hudNow">-</b></div>
+          <div class="hud hud-2" style="z-index:2"><span>Next hour · forecast</span><b id="hudNext">-</b></div>
+          <div class="hud hud-3" style="z-index:2"><span id="hudDay">Replay</span><b id="hudTime">-</b></div>
+          <div class="stage-hint" style="z-index:2">Drag to orbit</div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="statband" id="statband"></div>
+
+      <section class="section" aria-labelledby="h-steps">
+        <div class="section-head"><div><div class="kicker">The system</div><h2 id="h-steps">From a room sensor to a forecast</h2></div></div>
+        <div class="steps" id="steps"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-found">
+        <div class="section-head">
+          <div><div class="kicker">Results</div><h2 id="h-found">What we found</h2>
+            <p>Tested once, at the end, on three weeks the models never saw: 2,984 forecasts from 7 to 27 May 2016.</p></div>
+          <a class="btn" href="#models" data-icon="chart">All model results</a>
+        </div>
+        <div class="grid g-4" id="findings"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================================ LIVE MONITOR -->
+  <section class="view" id="view-monitor" data-view="monitor" aria-labelledby="h-monitor" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><div class="kicker"><span class="live-dot"></span>Live monitor</div><h2 id="h-monitor">Replaying the three unseen test weeks</h2>
+          <p>Every reading is real, from 7 to 27 May 2016. Each forecast is the one the trained model made at that moment, from data up to then only.</p></div>
+      </div>
+      <div class="mon">
+        <article class="panel span-4" id="pGauge">
+          <div class="panel-head"><p class="eyebrow" data-icon="gauge">Next-hour forecast</p><div style="display:flex;gap:8px;align-items:center"><span class="chip" id="gModel"></span><button class="btn sm" id="whyNow" type="button" data-icon="search">Why?</button></div></div>
+          <div class="gauge-wrap"><svg class="gauge" id="gauge" viewBox="0 0 320 236" role="img" aria-label="Gauge of the next-hour energy forecast"></svg>
+            <div class="gauge-read"><div class="big" id="gVal">-</div><div class="sub" id="gSub"></div><div id="gPill"></div></div></div>
+        </article>
+        <article class="panel span-4" id="pNow">
+          <div class="panel-head"><p class="eyebrow"><span class="live-dot"></span>Right now</p><span class="chip mono" id="nowClock"></span></div>
+          <div class="big" id="nowW">-</div>
+          <div class="sub" id="nowSub"></div>
+          <div class="chart" id="nowSpark" style="height:54px;margin:12px 0 6px"></div>
+          <div class="rows" id="nowRows"></div>
+        </article>
+        <article class="panel span-4" id="pSix">
+          <div class="panel-head"><p class="eyebrow" data-icon="bars">Next six 10-minute intervals</p><span class="chip">80 % range</span></div>
+          <div class="six" id="six"></div>
+          <div id="sixTip"></div>
+        </article>
+        <article class="panel span-12" id="pChart">
+          <div class="panel-head">
+            <p class="eyebrow" data-icon="chart">Measured energy and forecasts, Wh per 10 min</p>
+            <div class="chart-tools">
+              <div class="seg" id="winSeg" role="group" aria-label="Time window"></div>
+              <label class="toggle"><input type="checkbox" id="cmpToggle">Compare all three models</label>
+            </div>
+          </div>
+          <div class="legend" id="fanLegend"></div>
+          <div class="chart" id="fan" style="height:330px;margin-top:10px"></div>
+        </article>
+        <article class="panel span-8" id="pNodes">
+          <div class="panel-head"><p class="eyebrow" data-icon="wifi">ZigBee sensor network · live readings</p><span class="chip">9 nodes · XBee + ATmega328P + DHT-22</span></div>
+          <div class="nodes" id="nodes"></div>
+          <p class="note">Click a room to see it in the 3D house. A badge marks humidity up by more than 5 points in the last hour, usually cooking or a shower.</p>
+        </article>
+        <article class="panel span-4" id="pWx">
+          <div class="panel-head"><p class="eyebrow" data-icon="cloud">Weather</p><span class="chip">Chièvres Airport · 12 km</span></div>
+          <div class="wx" id="wx"></div>
+          <div id="wxSpark"></div>
+          <p class="note">Hourly airport data interpolated to 10 minutes by the dataset authors.</p>
+        </article>
+        <article class="panel span-6" id="pAlerts">
+          <div class="panel-head"><p class="eyebrow" data-icon="alert">Peak-hour alerts so far</p><span class="chip" id="alertRule"></span></div>
+          <div class="counts" id="alertCounts"></div>
+          <ul class="feed" id="feed"></ul>
+          <p class="note">Click <b>Why?</b> on an alert to see what pushed the forecast up, which room was busy and whether a sensor was faulty.</p>
+        </article>
+        <article class="panel span-6" id="pScore">
+          <div class="panel-head"><p class="eyebrow" data-icon="target">How good is it in this replay?</p><button class="btn" id="resetScore" type="button" data-icon="rotate">Restart count</button></div>
+          <div class="tbl-wrap"><table class="tbl" id="scoreTbl"></table></div>
+          <p class="note" id="scoreNote"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3D HOUSE -->
+  <section class="view" id="view-twin" data-view="twin" aria-labelledby="h-twin" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><div class="kicker">3D digital twin</div><h2 id="h-twin">The house, driven by the sensor data</h2>
+          <p>Room floors take the colour of their latest reading, windows light up with the lighting meter, the sky follows the clock, and the power line glows with the appliance load. Press Play and watch a day go by. Drag to orbit, scroll to zoom, click a room for its history.</p></div>
+      </div>
+      <div class="twin-shell" id="twinBox">
+        <div class="ovl ovl-left">
+          <div class="glass">
+            <p class="eyebrow">Colour rooms by</p>
+            <div class="seg" id="heatSeg" role="group" aria-label="Room colouring"></div>
+            <div class="scale" id="heatScale"></div><div class="scale-l" id="heatScaleL"></div>
+          </div>
+          <div class="glass">
+            <p class="eyebrow">Show</p>
+            <div style="display:grid;gap:8px">
+              <label class="toggle"><input type="checkbox" id="tLabels" checked>Room labels</label>
+              <label class="toggle"><input type="checkbox" id="tNet" checked>ZigBee network</label>
+              <label class="toggle"><input type="checkbox" id="tRoof">Roof</label>
+              <label class="toggle"><input type="checkbox" id="tSpin">Auto-rotate</label>
+            </div>
+          </div>
+        </div>
+        <div class="ovl ovl-right" id="roomPanel" hidden></div>
+        <div class="ovl ovl-bottom"><div class="seg glass" style="padding:0" id="camSeg" role="group" aria-label="Camera view"></div></div>
+      </div>
+      <p class="disclaimer">Stylised model: the room layout is illustrative, not the real floor plan. Temperatures, humidity, lighting and appliance energy are the measured values of the house in Stambruges, Belgium.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ MODELS -->
+  <section class="view" id="view-models" data-view="models" aria-labelledby="h-models" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><div class="kicker">Models</div><h2 id="h-models">Eight forecasters, one honest test</h2>
+          <p>Every model forecasts from the same 2,984 moments in the test weeks. Settings were chosen by cross-validation on earlier weeks; the test weeks were scored once.</p></div>
+      </div>
+      <div class="grid g-12">
+        <article class="panel span-12">
+          <div class="panel-head"><p class="eyebrow" data-icon="trophy">Leaderboard · test weeks</p><span class="chip">Click a column to sort</span></div>
+          <div class="tbl-wrap"><table class="tbl" id="leader"></table></div>
+          <p class="note">MAE and RMSE in Wh per 10-minute interval. Skill: MAE improvement over repeating the last value. Hour: error of the forecast hourly total. In range: share of actual values inside the 80 % range. F1: peak-hour alerts.</p>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="chart">Error by forecast horizon</p></div>
+          <div class="legend" id="horLegend"></div>
+          <div class="chart" id="horChart" style="height:280px;margin-top:8px"></div>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="target">Are the 80 % ranges honest?</p></div>
+          <div class="legend" id="covLegend"></div>
+          <div class="chart" id="covChart" style="height:280px;margin-top:8px"></div>
+        </article>
+        <article class="panel span-7" id="pTuner">
+          <div class="panel-head"><p class="eyebrow" data-icon="bell">Alert tuner · try your own threshold</p>
+            <select class="sel" id="tunerModel" aria-label="Model for the alert tuner"></select></div>
+          <p class="sub">A peak hour is a coming hour with at least <b class="mono" id="evtB"></b> of appliance energy. An alert fires when the forecast hourly total reaches the threshold. Lower it to catch more peaks, at the cost of false alarms.</p>
+          <div class="range-row"><label for="tunerRange" class="muted">Alert threshold</label><input type="range" id="tunerRange" min="400" max="1600" step="5"><output id="tunerOut" for="tunerRange"></output>
+            <button class="btn" id="tunerReset" type="button">Project setting</button></div>
+          <div class="tuner-read" id="tunerRead"></div>
+          <div class="chart" id="prChart" style="height:250px;margin-top:14px"></div>
+        </article>
+        <article class="panel span-5">
+          <div class="panel-head"><p class="eyebrow" data-icon="scale">Is the difference real?</p><span class="chip">Diebold–Mariano tests</span></div>
+          <div id="dmList"></div>
+          <p class="note">Mean difference in absolute error per forecast (Wh); negative means the first model is more accurate. Newey–West variance for overlapping forecasts.</p>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="clock">Error by hour of the day</p><span class="chip" id="hodModel"></span></div>
+          <div class="legend" id="hodLegend"></div>
+          <div class="chart" id="hodChart" style="height:260px;margin-top:8px"></div>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="dots">Forecast vs actual</p>
+            <div class="seg" id="scHor" role="group" aria-label="Forecast horizon"></div></div>
+          <div class="chart" id="scatter" style="height:290px"></div>
+        </article>
+        <article class="panel span-5">
+          <div class="panel-head"><p class="eyebrow" data-icon="layers">Five seeds, one ensemble</p></div>
+          <div class="chart" id="seedChart" style="height:230px"></div>
+          <p class="note">Each dot is one training run with a different random seed. The deployed network averages the five.</p>
+        </article>
+        <article class="panel span-7">
+          <div class="panel-head"><p class="eyebrow" data-icon="shuffle">Why the test must be in the future</p></div>
+          <div class="chart" id="repChart" style="height:250px"></div>
+          <p class="note" id="repNote"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SENSORS -->
+  <section class="view" id="view-sensors" data-view="sensors" aria-labelledby="h-sensors" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><div class="kicker">Sensors and data</div><h2 id="h-sensors">What the sensor network tells us</h2>
+          <p>19,735 readings at 10-minute steps from 11 January to 27 May 2016. Appliance energy is spiky and short-memoried, and no single room sensor tracks it closely.</p></div>
+      </div>
+      <div class="grid g-12">
+        <article class="panel span-12">
+          <div class="panel-head"><p class="eyebrow" data-icon="cube">Energy skyline · every hour as a 3D bar</p>
+            <div class="chart-tools"><div class="seg" id="skySeg" role="group" aria-label="Period"></div><span class="chip" id="skyHint">Click a bar in the test weeks to replay that hour</span></div></div>
+          <div class="sky-box" id="skyBox"><div class="stage-hint" style="z-index:2">Drag to orbit · hover a bar for its value</div></div>
+          <div class="legend" id="skyLegend" style="margin-top:10px"></div>
+        </article>
+        <article class="panel span-12" id="pCauses">
+          <div class="panel-head"><p class="eyebrow" data-icon="search">What is happening in the house during peak hours?</p><span class="chip">All 137 days · peak hours compared with ordinary hours at the same times</span></div>
+          <div id="causes"></div>
+          <p class="note">A room counts as busy when its humidity or temperature rises at least two standard deviations more than usual for that time of day. The meter measures all appliances together, so these are clues to the likely load, not measurements of each appliance. "Wh per hour" is how much more energy such hours use than usual at that time.</p>
+        </article>
+        <article class="panel span-7" id="pHealth">
+          <div class="panel-head"><p class="eyebrow" data-icon="shield">Sensor health check</p><span class="chip" id="healthChip"></span></div>
+          <div class="tbl-wrap" style="max-height:440px;overflow-y:auto"><table class="tbl left" id="healthTbl"></table></div>
+        </article>
+        <article class="panel span-5" id="pFault">
+          <div class="panel-head"><p class="eyebrow" data-icon="alert">The faulty sensor</p></div>
+          <div class="legend" id="faultLegend"></div>
+          <div class="chart" id="faultChart" style="height:250px;margin-top:8px"></div>
+          <p class="note" id="faultNote"></p>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="plus">Adding data sources one at a time</p></div>
+          <div class="chart" id="ablChart" style="height:280px"></div>
+          <p class="note">Gradient boosting, MAE in Wh. Cross-validation is the mean of three earlier 14-day blocks.</p>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="home">Which inputs matter?</p><span class="chip">Click a room to see it in 3D</span></div>
+          <div class="chart" id="impChart" style="height:330px"></div>
+          <p class="note">Error increase on the test weeks when one input group is shuffled (permutation importance, gradient boosting).</p>
+        </article>
+        <article class="panel span-7">
+          <div class="panel-head"><p class="eyebrow" data-icon="link">Correlation with appliance energy</p></div>
+          <div class="chart" id="corChart" style="height:430px"></div>
+        </article>
+        <article class="panel span-5">
+          <div class="stack">
+            <div><div class="panel-head"><p class="eyebrow" data-icon="history">Short memory</p></div>
+              <div class="chart" id="acfChart" style="height:210px"></div>
+              <p class="note">Autocorrelation of appliance energy: it fades within an hour, then a daily echo returns at 24 h.</p></div>
+            <div><div class="panel-head"><p class="eyebrow" data-icon="bolt">Energy at a glance</p></div><div class="rows" id="energyRows"></div></div>
+          </div>
+        </article>
+        <article class="panel span-12">
+          <div class="panel-head"><p class="eyebrow" data-icon="sun">A typical day</p><div class="legend" id="profLegend"></div></div>
+          <div class="chart" id="profChart" style="height:270px"></div>
+          <p class="note">Mean appliance energy for each 10-minute slot of the day over the development period (11 January to 6 May).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ HOW IT WORKS -->
+  <section class="view" id="view-how" data-view="how" aria-labelledby="h-how" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><div class="kicker">How it works</div><h2 id="h-how">From a room sensor to a forecast in under a millisecond</h2>
+          <p>Readings flow left to right every 10 minutes. Training runs offline on past weeks; the trained model runs on the home gateway.</p></div>
+      </div>
+      <div class="grid g-12">
+        <article class="panel span-12"><div class="chart" id="arch"></div></article>
+        <article class="panel span-5">
+          <div class="panel-head"><p class="eyebrow" data-icon="cpu">One sensor node, in 3D</p><label class="toggle"><input type="checkbox" id="nodeLabels" checked>Labels</label></div>
+          <div class="node3d-box" id="nodeBox"><div class="stage-hint" style="z-index:2">Drag to rotate</div></div>
+          <p class="note">Each room has a node like this: an XBee radio, an ATmega328P microcontroller and a DHT-22 sensor (±0.5 °C, ±3 % humidity). It reports about every 3.3 minutes. Illustrative model.</p>
+        </article>
+        <article class="panel span-7">
+          <div class="panel-head"><p class="eyebrow" data-icon="brain">The forecasting models</p></div>
+          <div class="grid g-3" id="modelCards"></div>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="list">69 causal inputs</p></div>
+          <div id="feat"></div>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="calendar">Evaluation protocol</p></div>
+          <div class="chart" id="proto"></div>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="zap">Edge deployment</p><span class="chip">one CPU thread</span></div>
+          <div class="chart" id="edgeChart" style="height:230px"></div>
+          <div class="rows" id="edgeRows" style="margin-top:8px"></div>
+        </article>
+        <article class="panel span-6">
+          <div class="panel-head"><p class="eyebrow" data-icon="terminal">Run it yourself</p></div>
+          <div class="stack" id="runIt"></div>
+        </article>
+        <article class="panel span-12">
+          <div class="panel-head"><p class="eyebrow" data-icon="flow">The pipeline</p><span class="chip">scripts/ in the project folder</span></div>
+          <ol class="pipeline" id="pipeline"></ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ ABOUT -->
+  <section class="view" id="view-about" data-view="about" aria-labelledby="h-about" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><div class="kicker">About</div><h2 id="h-about">The project, its data and its sources</h2>
+          <p>Smart-Home Energy Forecasting with an IoT Sensor Network, built on open data from a real low-energy house in Belgium.</p></div>
+      </div>
+      <div class="grid g-12">
+        <article class="panel span-7">
+          <p class="eyebrow" data-icon="info">About the project</p>
+          <p style="margin-top:10px;color:var(--ink-2)">We forecast how much energy a home's appliances will use in each of the next six 10-minute intervals, as a median and an 80 % range, from a ZigBee sensor network, two energy meters and a weather feed. An LSTM and a Transformer are compared with six baselines under a leak-free test on three unseen weeks; we measure what every sensor and room is worth, and run the trained model as a streaming forecaster behind this dashboard.</p>
+          <div class="stack-chips" id="techChips" style="margin-top:14px"></div>
+        </article>
+        <article class="panel span-5">
+          <p class="eyebrow" data-icon="database">Data and licence</p>
+          <div class="rows" style="margin-top:8px" id="dataRows"></div>
+        </article>
+        <article class="panel span-12">
+          <p class="eyebrow" data-icon="book">References</p>
+          <ol class="refs" id="refs" style="margin-top:10px"></ol>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Smart-Home Energy Forecasting with an IoT Sensor Network</span>
+    <span>Data: UCI Appliances Energy Prediction (Candanedo et al., 2017), CC BY 4.0</span>
+  </div>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<!--@DATA@-->
+<!--@VENDOR@-->
+<!--@JS@-->

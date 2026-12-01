@@ -1,0 +1,17 @@
+features,groups,n_features,split,mae,mae_hour_total
+History + time,history+time,23,cv fold 1,32.57184641009721,164.28342931985713
+History + time,history+time,23,cv fold 2,34.689874470846306,173.55784470979899
+History + time,history+time,23,cv fold 3,29.38287892954968,149.4964618621603
+History + time,history+time,23,test,29.325174811818375,147.5486558423045
++ lights,history+time+lights,25,cv fold 1,32.52258852190194,164.57580873182812
++ lights,history+time+lights,25,cv fold 2,34.67163108470992,173.79629796428995
++ lights,history+time+lights,25,cv fold 3,29.318306628775698,149.18280625060348
++ lights,history+time+lights,25,test,29.253542590402226,147.12524118412733
++ weather,history+time+lights+weather,33,cv fold 1,32.77306359395785,165.36689404385652
++ weather,history+time+lights+weather,33,cv fold 2,34.80752630210562,174.3769531322395
++ weather,history+time+lights+weather,33,cv fold 3,29.580673325953008,151.0375098372173
++ weather,history+time+lights+weather,33,test,29.23646942379494,146.87273673627593
++ ZigBee sensors (all),history+time+lights+weather+indoor,69,cv fold 1,32.45159197032354,160.14816868899624
++ ZigBee sensors (all),history+time+lights+weather+indoor,69,cv fold 2,34.72123643602864,172.2295051074886
++ ZigBee sensors (all),history+time+lights+weather+indoor,69,cv fold 3,29.625838735483597,150.70414438951093
++ ZigBee sensors (all),history+time+lights+weather+indoor,69,test,29.326883323399706,147.06923296196118

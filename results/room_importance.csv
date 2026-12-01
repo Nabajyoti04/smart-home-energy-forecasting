@@ -1,0 +1,14 @@
+group,n_inputs,mae_increase_wh,kind
+Energy history,18,16.586382463778115,other
+Time of day / week,5,2.776108689815171,other
+"Laundry room (T3, RH_3)",4,0.2071446168849723,ZigBee room
+"Teenager room (T8, RH_8)",4,0.11617066506412262,ZigBee room
+Weather station,8,0.07852854210114539,other
+"Bathroom (T5, RH_5)",4,0.04912532709592554,ZigBee room
+Lights meter,2,0.02932414124818313,other
+"Parents room (T9, RH_9)",4,0.028146486451124275,ZigBee room
+"Outside (north side) (T6, RH_6)",4,0.027217391451182255,other
+"Kitchen (T1, RH_1)",4,0.02128122373602892,ZigBee room
+"Office (T4, RH_4)",4,0.010386606299013815,ZigBee room
+"Ironing room (T7, RH_7)",4,0.010024774574983297,ZigBee room
+"Living room (T2, RH_2)",4,-0.016428543383772382,ZigBee room

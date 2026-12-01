@@ -1,0 +1,67 @@
+fold 1: validate 2016-03-26 to 2016-04-09  (10,549 train / 2,011 validation origins)
+   baselines done (13 s)
+   gradient boosting done (97 s)
+   LSTM        window  72: best 33.81 Wh at epoch 9  (56 s)
+   LSTM        window 144: best 33.90 Wh at epoch 10  (110 s)
+   Transformer window  36: best 34.47 Wh at epoch 9  (71 s)
+   Transformer window  72: best 34.44 Wh at epoch 9  (177 s)
+fold 2: validate 2016-04-09 to 2016-04-23  (12,565 train / 2,011 validation origins)
+   baselines done (15 s)
+   gradient boosting done (109 s)
+   LSTM        window  72: best 38.15 Wh at epoch 10  (48 s)
+   LSTM        window 144: best 37.89 Wh at epoch 12  (126 s)
+   Transformer window  36: best 37.59 Wh at epoch 7  (90 s)
+   Transformer window  72: best 37.78 Wh at epoch 9  (211 s)
+fold 3: validate 2016-04-23 to 2016-05-07  (14,581 train / 2,011 validation origins)
+   baselines done (17 s)
+   gradient boosting done (126 s)
+   LSTM        window  72: best 31.97 Wh at epoch 8  (54 s)
+   LSTM        window 144: best 32.12 Wh at epoch 11  (123 s)
+   Transformer window  36: best 31.89 Wh at epoch 11  (96 s)
+   Transformer window  72: best 31.91 Wh at epoch 6  (240 s)
+{
+  "Daily profile": {
+    "setting": "-",
+    "epoch": 0,
+    "cv_mae": 50.226
+  },
+  "Gradient boosting": {
+    "setting": "iter=150",
+    "epoch": 0,
+    "cv_mae": 32.24,
+    "max_iter": 150
+  },
+  "LSTM": {
+    "setting": "window=144",
+    "epoch": 11,
+    "cv_mae": 34.65,
+    "window": 144
+  },
+  "Persistence": {
+    "setting": "-",
+    "epoch": 0,
+    "cv_mae": 42.885
+  },
+  "Random forest": {
+    "setting": "default",
+    "epoch": 0,
+    "cv_mae": 34.346
+  },
+  "Ridge": {
+    "setting": "alpha=1000",
+    "epoch": 0,
+    "cv_mae": 34.105,
+    "alpha": 1000.0
+  },
+  "Seasonal naive": {
+    "setting": "-",
+    "epoch": 0,
+    "cv_mae": 58.573
+  },
+  "Transformer": {
+    "setting": "window=72",
+    "epoch": 9,
+    "cv_mae": 34.752,
+    "window": 72
+  }
+}

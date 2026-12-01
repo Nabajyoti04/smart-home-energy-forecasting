@@ -1,0 +1,25 @@
+{
+ "event_threshold_wh": 1250.0,
+ "gbm_alert_threshold_wh": 812.3377025267988,
+ "base_forecast_wh": 421.4354864314487,
+ "background": 48,
+ "n_test_moments": 2984,
+ "n_gbm_alert_moments": 207,
+ "mean_contribution_at_alerts_wh": {
+  "Recent energy use": 545.0464184318521,
+  "Time of day and week": 84.51378164968811,
+  "Lights": 0.982752899622839,
+  "Weather": 0.7756120590549919,
+  "Room sensors (ZigBee)": 18.95846648776545
+ },
+ "max_abs_room_sensor_group_at_alerts_wh": 120.72215972590826,
+ "max_abs_single_room_effect_at_alerts_wh": 166.06478554016576,
+ "share_alerts_history_largest": 1.0,
+ "peak_hours_all_data": 1910,
+ "share_peaks_with_any_room_active": 0.6382198952879581,
+ "share_ordinary_same_times_any_room_active": 0.28463595070465386,
+ "fault_vs_peak": {
+  "share_of_peak_hours_with_fault": 0.28167539267015707,
+  "expected_same_times": 0.28411893050515247
+ }
+}

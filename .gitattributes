@@ -1,0 +1,4 @@
+# Keep GitHub's language bar honest: leave out built, third-party and output-heavy files.
+demo/smart_home_energy_monitor.html linguist-generated
+demo/site/vendor/** linguist-vendored
+notebooks/*.ipynb linguist-documentation

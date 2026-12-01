@@ -1,0 +1,19 @@
+{
+  "LSTM": {
+    "parameters": 67986,
+    "torchscript_kb": 284.841796875,
+    "ms_per_forecast_1_model": 0.8548060000066471,
+    "ms_per_forecast_ensemble": 4.274030000033235
+  },
+  "Transformer": {
+    "parameters": 101330,
+    "torchscript_kb": 443.4580078125,
+    "ms_per_forecast_1_model": 0.47929549999992105,
+    "ms_per_forecast_ensemble": 2.3964774999996052
+  },
+  "Gradient boosting": {
+    "models": 18,
+    "joblib_kb": 4391.3203125,
+    "ms_per_forecast_all_quantiles": 19.325738500000966
+  }
+}

@@ -1,0 +1,27 @@
+random seed 0 LM   R2 0.150  (0 s)
+random seed 0 RF   R2 0.529  (13 s)
+random seed 0 GBM  R2 0.515  (2 s)
+random seed 1 LM   R2 0.171  (0 s)
+random seed 1 RF   R2 0.560  (13 s)
+random seed 1 GBM  R2 0.530  (2 s)
+random seed 2 LM   R2 0.176  (0 s)
+random seed 2 RF   R2 0.572  (13 s)
+random seed 2 GBM  R2 0.543  (1 s)
+random seed 3 LM   R2 0.157  (0 s)
+random seed 3 RF   R2 0.588  (13 s)
+random seed 3 GBM  R2 0.556  (2 s)
+random seed 4 LM   R2 0.142  (0 s)
+random seed 4 RF   R2 0.560  (13 s)
+random seed 4 GBM  R2 0.529  (2 s)
+chronological LM   R2 0.078
+chronological RF   R2 -2.610
+chronological GBM  R2 -2.044
+chronological test starts 2016-04-23 11:50:00 (4934 rows)
+              split model    RMSE     R2     MAE    MAPE  mean_forecast  mean_actual
+chronological 75/25   GBM 154.020 -2.044 115.209 156.815        189.710       94.380
+chronological 75/25    LM  84.788  0.078  52.594  63.220        104.749       94.380
+chronological 75/25    RF 167.734 -2.610 138.234 197.322        216.029       94.380
+       random 75/25   GBM  69.864  0.535  34.052  34.216         97.261       97.752
+       random 75/25    LM  93.892  0.159  53.115  60.796         97.392       97.752
+       random 75/25    RF  67.792  0.562  32.465  32.208         98.656       97.752
+   fig07_split_leakage.png

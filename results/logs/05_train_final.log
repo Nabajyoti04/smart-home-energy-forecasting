@@ -1,0 +1,26 @@
+development origins 16,597  test origins 2,984
+baselines and gradient boosting done (42 s)
+   LSTM seed 0: test MAE 33.83 Wh (148 s)
+   LSTM seed 1: test MAE 32.69 Wh (147 s)
+   LSTM seed 2: test MAE 32.23 Wh (146 s)
+   LSTM seed 3: test MAE 33.09 Wh (146 s)
+   LSTM seed 4: test MAE 32.91 Wh (149 s)
+   Transformer seed 0: test MAE 34.19 Wh (201 s)
+   Transformer seed 1: test MAE 33.07 Wh (197 s)
+   Transformer seed 2: test MAE 35.67 Wh (200 s)
+   Transformer seed 3: test MAE 32.76 Wh (202 s)
+   Transformer seed 4: test MAE 35.25 Wh (200 s)
+model
+Gradient boosting    29.32
+Random forest        32.18
+Ridge                32.19
+LSTM                 32.62
+Transformer          33.47
+Persistence          38.90
+Daily profile        45.91
+Seasonal naive       51.97
+   ablation History + time           test MAE 29.33 Wh
+   ablation + lights                 test MAE 29.25 Wh
+   ablation + weather                test MAE 29.24 Wh
+   ablation + ZigBee sensors (all)   test MAE 29.33 Wh
+done (1864 s)

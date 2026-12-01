@@ -1,0 +1,27 @@
+channel,measures,location,min,max,max_10min_change,longest_flat_h,status,details
+T1,Temperature,Kitchen,16.79,26.26,0.51,5.7,OK,
+T2,Temperature,Living room,16.1,29.86,1.23,6.7,OK,
+T3,Temperature,Laundry room,17.2,29.24,1.07,5.5,OK,
+T4,Temperature,Office,15.1,26.2,0.94,5.3,OK,
+T5,Temperature,Bathroom,15.33,25.8,3.05,10.3,OK,"flat for up to 10 h in a closed room, normal in a well-insulated house"
+T6,Temperature,Outside (north side),-6.07,28.29,2.39,2.3,OK,
+T7,Temperature,Ironing room,15.39,26.0,0.55,13.0,OK,"flat for up to 13 h in a closed room, normal in a well-insulated house"
+T8,Temperature,Teenager room,16.31,27.23,0.34,4.5,OK,
+T9,Temperature,Parents room,14.89,24.5,1.33,13.2,OK,"flat for up to 13 h in a closed room, normal in a well-insulated house"
+RH_1,Humidity,Kitchen,27.02,63.36,10.53,3.0,OK,
+RH_2,Humidity,Living room,20.46,56.03,4.64,2.8,OK,
+RH_3,Humidity,Laundry room,28.77,50.16,3.94,4.2,OK,
+RH_4,Humidity,Office,27.66,51.09,2.87,4.0,OK,
+RH_5,Humidity,Bathroom,29.82,96.32,43.25,4.0,OK,"jumps of up to 43 points in 10 minutes are showers, not a fault"
+RH_6,Humidity,Outside (north side),1.0,99.9,19.83,58.8,Fault,"reads below 10 % in 2,428 readings on 46 days (mostly 09:00–20:00; 17 % of April and 44 % of May readings) while the airport reads 24–88 %; stuck at its 99.9 % maximum for up to 59 h in wet weather (6 stretches of 6 h or more)"
+RH_7,Humidity,Ironing room,23.2,51.4,3.53,3.3,OK,
+RH_8,Humidity,Teenager room,29.6,58.78,1.98,7.0,OK,
+RH_9,Humidity,Parents room,29.17,53.33,3.86,4.2,OK,
+T_out,Temperature,Weather station,-5.0,26.1,0.87,4.2,OK,
+RH_out,Humidity,Weather station,24.0,100.0,4.83,5.2,OK,
+Press_mm_hg,Pressure,Weather station,729.3,772.3,0.43,5.2,OK,
+Windspeed,Wind speed,Weather station,0.0,14.0,1.17,20.2,OK,
+Visibility,Visibility,Weather station,1.0,66.0,10.83,34.2,OK,"40 km is the station's usual top reading (37 % of readings), so it stays flat for up to 34 h in clear weather"
+Tdewpoint,Dew point,Weather station,-6.6,15.5,1.0,4.2,OK,
+Appliances,Energy,Appliance meter (M-Bus),10.0,1080.0,690.0,1.8,OK,"10 Wh steps, never zero, maximum 1,080 Wh in 10 minutes (6.5 kW, within a normal house supply): no sign of a meter fault"
+lights,Energy,Lighting meter (M-Bus),0.0,70.0,40.0,58.7,OK,zero for up to 59 h on 27 Jan–29 Jan and 01 Apr–03 Apr with appliance energy at its base load: the house was probably empty

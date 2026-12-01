@@ -1,0 +1,18 @@
+room,signal,channel,share_of_peak_hours,share_expected_same_times,lift,hours_with_signal,extra_wh_in_hour
+Laundry room,humidity rise,RH_3,0.2157,0.0036,60.74,76.0,1265.0
+Laundry room,temperature rise,T3,0.2654,0.0084,31.55,107.3,1050.0
+Kitchen,temperature rise,T1,0.1115,0.0219,5.08,77.7,502.0
+Kitchen,humidity rise,RH_1,0.1215,0.0244,4.98,86.3,536.0
+Living room,humidity rise,RH_2,0.0948,0.0232,4.09,76.8,424.0
+Office,temperature rise,T4,0.0801,0.0281,2.85,94.5,312.0
+Office,humidity rise,RH_4,0.0503,0.0238,2.11,54.5,218.0
+Living room,temperature rise,T2,0.0838,0.0449,1.87,124.5,197.0
+Parents room,humidity rise,RH_9,0.0387,0.0223,1.73,70.0,108.0
+Whole house,lights above usual,lights,0.0916,0.0545,1.68,170.0,161.0
+Ironing room,temperature rise,T7,0.0429,0.0269,1.59,58.8,112.0
+Teenager room,temperature rise,T8,0.0529,0.0372,1.42,87.5,123.0
+Bathroom,temperature rise,T5,0.0476,0.0435,1.1,99.0,39.0
+Bathroom,humidity rise,RH_5,0.0471,0.0435,1.08,97.5,61.0
+Parents room,temperature rise,T9,0.0058,0.0064,0.9,19.8,-19.0
+Ironing room,humidity rise,RH_7,0.022,0.0253,0.87,55.8,8.0
+Teenager room,humidity rise,RH_8,0.0272,0.0411,0.66,90.3,-2.0
